@@ -455,5 +455,9 @@ export const langIcons = {
 	zend:                    "zend-original.svg",
 	zig:                     "zig-original.svg",
 
+	cpp:                     "cplusplus-original.svg",
+	asm:                     "gcc-original.svg",
+	ini:                     "linux-original.svg",
+
 	default:                 "default.svg",
 };

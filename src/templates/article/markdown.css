@@ -254,3 +254,139 @@ pre {
 	color: var(--bg-color);
 }
 
+
+.markdown img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 1.5em auto;
+	border: 1px solid var(--code-border-color);
+	border-radius: 6px;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Diagrams drawn as inline SVG in the articles: every color comes from the theme */
+.markdown figure.diagram {
+	margin: 2em auto;
+	text-align: center;
+}
+
+.markdown figure.diagram svg {
+	width: 100%;
+	max-width: 940px;
+	height: auto;
+	overflow: visible;
+}
+
+.markdown figure.diagram figcaption {
+	margin-top: 0.6em;
+	font-size: 0.85em;
+	color: var(--secondary-color);
+	font-style: italic;
+}
+
+.diagram text {
+	fill: var(--text-color);
+	font-family: Outfit, sans-serif;
+	font-size: 15px;
+}
+
+.diagram text.mono {
+	font-family: monospace;
+	font-size: 14px;
+}
+
+.diagram text.small {
+	font-size: 13px;
+}
+
+.diagram text.title {
+	font-weight: bold;
+	fill: var(--fg-color);
+}
+
+.diagram tspan.title {
+	font-weight: bold;
+	fill: var(--fg-color);
+}
+
+.diagram text.muted {
+	fill: var(--secondary-color);
+}
+
+.diagram .box {
+	fill: var(--code-bg-color);
+	stroke: var(--border-color);
+	stroke-width: 1.5;
+}
+
+.diagram .accent {
+	fill: color-mix(in srgb, var(--accent-color) 25%, var(--bg-color));
+	stroke: var(--accent-color);
+	stroke-width: 1.5;
+}
+
+.diagram .primary {
+	fill: color-mix(in srgb, var(--primary-color) 25%, var(--bg-color));
+	stroke: var(--primary-color);
+	stroke-width: 1.5;
+}
+
+.diagram .bar {
+	fill: var(--accent-color);
+}
+
+.diagram .bar.quiet {
+	fill: var(--secondary-color);
+}
+
+.diagram .empty {
+	fill: none;
+	stroke: var(--border-color);
+	stroke-width: 1.5;
+	stroke-dasharray: 5 4;
+}
+
+.diagram .line {
+	fill: none;
+	stroke: var(--text-color);
+	stroke-width: 1.5;
+}
+
+.diagram .line.dashed {
+	stroke-dasharray: 5 4;
+}
+
+.diagram .line.accent-line {
+	stroke: var(--accent-color);
+	stroke-width: 2;
+}
+
+.diagram .head {
+	fill: var(--text-color);
+}
+
+.diagram .head.accent-head {
+	fill: var(--accent-color);
+}
+
+.diagram .grid {
+	stroke: var(--border-color);
+	stroke-width: 1;
+}
+
+/* "In short" boxes at the end of each section of the explained series */
+.markdown .keypoints {
+	border: 1px solid var(--accent-color);
+	border-left: 6px solid var(--accent-color);
+	border-radius: 6px;
+	padding: 0.2em 1.2em;
+	margin: 1.5em 0;
+	background: color-mix(in srgb, var(--accent-color) 8%, var(--bg-color));
+}
+
+.markdown .keypoints > p:first-child {
+	font-weight: bold;
+	color: var(--fg-color);
+}
+

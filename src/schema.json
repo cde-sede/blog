@@ -68,6 +68,7 @@
 
 	"static": {
 		"icons": { "type": "copy", "src": "icons/", "dst": "icons/" },
+		"images": { "type": "copy", "src": "images/", "dst": "images/" },
 		"fonts": { "type": "copy", "src": "fonts/", "dst": "fonts/" }
 	},
 
@@ -295,6 +296,17 @@
 			{
 				"type": "object",
 				"filename": "article/excerpt.html",
+				"title": "Building an operating system, explained (series, 11 parts)",
+				"name": "os-learn-1-why.html",
+				"text": {
+					"type": "link", "value": "markdown",
+					"contents": "The same operating system, told for readers who have never looked inside a kernel. Longer, with diagrams: how a PC boots, what virtual memory is, how one CPU runs many programs, how files, networks and windows are built, and what it takes to run a compiler on a system you wrote."
+				},
+				"output": "null"
+			},
+			{
+				"type": "object",
+				"filename": "article/excerpt.html",
 				"title": "Handmade coroutines in C",
 				"name": "coroutines.html",
 				"text": {
@@ -486,5 +498,743 @@
 		}
 	},
 
-	"pages": ["index", "about", "contact", "projects", "style", "static", "scripts", "articles"]
+	"os-articles": {
+		"os-1-why": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-1-why.html",
+			"title": "An operating system to prove a library",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-1-why.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-2-boot": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-2-boot.html",
+			"title": "Booting without borrowing a boot loader",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-2-boot.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-3-memory": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-3-memory.html",
+			"title": "Memory that ca can allocate from",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-3-memory.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-4-threads": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-4-threads.html",
+			"title": "Threads, interrupts and the one millisecond bug",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-4-threads.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-5-syscalls": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-5-syscalls.html",
+			"title": "One kernel, three system call languages",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-5-syscalls.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-6-storage": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-6-storage.html",
+			"title": "Disks, ext2 and a kernel that loads modules",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-6-storage.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-7-network": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-7-network.html",
+			"title": "A TCP/IP stack in one kernel thread",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-7-network.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-8-screen": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-8-screen.html",
+			"title": "From a text console to a compositor",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-8-screen.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-9-userland": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-9-userland.html",
+			"title": "Userland: an init, a shell, an editor and gcc",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-9-userland.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-10-fbuild": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-10-fbuild.html",
+			"title": "One language for the build, the shell and the configuration",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-10-fbuild.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-11-lessons": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-11-lessons.html",
+			"title": "What the kernel taught the library",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-11-lessons.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-12-personal": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-12-personal.html",
+			"title": "The parts I didn't say out loud",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-12-personal.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		}
+	},
+
+
+
+
+
+
+
+
+
+
+
+
+
+	"os-learn-articles": {
+		"os-learn-1-why": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-learn-1-why.html",
+			"title": "What an operating system is, and why I wrote one",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-1-why.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-learn-2-boot": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-learn-2-boot.html",
+			"title": "From the power button to the kernel",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-2-boot.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-learn-3-memory": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-learn-3-memory.html",
+			"title": "How a kernel manages memory",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-3-memory.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-learn-4-threads": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-learn-4-threads.html",
+			"title": "Interrupts, threads and locks",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-4-threads.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-learn-5-syscalls": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-learn-5-syscalls.html",
+			"title": "How programs talk to the kernel",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-5-syscalls.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-learn-6-storage": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-learn-6-storage.html",
+			"title": "From disk sectors to files",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-6-storage.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-learn-7-network": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-learn-7-network.html",
+			"title": "How a message crosses a network",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-7-network.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-learn-8-screen": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-learn-8-screen.html",
+			"title": "From pixels to windows",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-8-screen.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-learn-9-userland": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-learn-9-userland.html",
+			"title": "The programs that make it a system",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-9-userland.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-learn-10-fbuild": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-learn-10-fbuild.html",
+			"title": "What a build system does",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-10-fbuild.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-learn-11-lessons": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-learn-11-lessons.html",
+			"title": "What a kernel taught a library",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-11-lessons.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		},
+		"os-learn-12-personal": {
+			"type": "isolatedobject",
+			"filename": "index.html",
+			"output": "os-learn-12-personal.html",
+			"title": "The parts I didn't say out loud",
+			"js": "",
+
+			"navbar": { "type": "link", "value": "navbar" },
+			"footer": { "type": "link", "value": "footer" },
+			"content": {
+				"type": "isolatedobject",
+				"md": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-12-personal.md"
+					}
+				},
+				"series": {
+					"type": "link",
+					"value": "markdown",
+					"contents": {
+						"type": "file",
+						"value": "articles/os-learn-series.md"
+					}
+				},
+				"template": "{{md}}\n{{series}}"
+			}
+		}
+	},
+
+	"pages": ["index", "about", "contact", "projects", "style", "static", "scripts", "articles", "os-articles", "os-learn-articles"]
 }
