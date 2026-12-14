@@ -296,11 +296,11 @@
 			{
 				"type": "object",
 				"filename": "article/excerpt.html",
-				"title": "Building an operating system, explained (series, 11 parts)",
+				"title": "Building an operating system, explained (series, 12 parts)",
 				"name": "os-learn-1-why.html",
 				"text": {
 					"type": "link", "value": "markdown",
-					"contents": "The same operating system, told for readers who have never looked inside a kernel. Longer, with diagrams: how a PC boots, what virtual memory is, how one CPU runs many programs, how files, networks and windows are built, and what it takes to run a compiler on a system you wrote."
+					"contents": "An x86-64 operating system I wrote from scratch, explained for readers who have never looked inside a kernel. With diagrams: how a PC boots, what virtual memory is, how one CPU runs many programs, how files, networks and windows are built, and what it takes to run a compiler on a system you wrote."
 				},
 				"output": "null"
 			},
