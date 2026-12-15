@@ -112,7 +112,30 @@
 		box-sizing: border-box;
 		padding: 2rem 0.5rem 2rem 0;
 		font-size: 0.75em;
-		scrollbar-width: thin;
+	}
+
+	/* The site's scrollbar (style.css), thinner. No scrollbar-width here:
+	   Chrome ignores the ::-webkit-scrollbar rules of an element that sets it. */
+	.toc::-webkit-scrollbar {
+		width: 8px;
+	}
+
+	.toc::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	.toc::-webkit-scrollbar-thumb {
+		background-color: var(--primary-color);
+		border-radius: 4px;
+		border: 2px solid var(--bg-color);
+	}
+
+	/* Browsers without ::-webkit-scrollbar (Firefox) */
+	@supports not selector(::-webkit-scrollbar) {
+		.toc {
+			scrollbar-width: thin;
+			scrollbar-color: var(--primary-color) transparent;
+		}
 	}
 
 	.toc ol {
