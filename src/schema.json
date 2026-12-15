@@ -9,30 +9,10 @@
 		"content": { "type": "link", "value": "excerpts" }
 	},
 
-	"about": {
-		"filename": "index.html",
-		"output": "about.html",
-		"title": "About me - cde-sede",
-		"js": "",
-		"navbar": { "type": "link", "value": "navbar" },
-		"footer": { "type": "link", "value": "footer" },
-		"content": "About me"
-	},
-
 	"projects": {
 		"filename": "index.html",
 		"output": "projects.html",
 		"title": "Projects - cde-sede",
-		"js": "",
-		"navbar": { "type": "link", "value": "navbar" },
-		"footer": { "type": "link", "value": "footer" },
-		"content": ""
-	},
-
-	"contact": {
-		"filename": "index.html",
-		"output": "contact.html",
-		"title": "Home Page",
 		"js": "",
 		"navbar": { "type": "link", "value": "navbar" },
 		"footer": { "type": "link", "value": "footer" },
@@ -1238,5 +1218,5 @@
 		}
 	},
 
-	"pages": ["index", "about", "contact", "projects", "style", "static", "scripts", "articles", "os-articles", "os-learn-articles"]
+	"pages": ["index", "projects", "style", "static", "scripts", "articles", "os-articles", "os-learn-articles"]
 }
