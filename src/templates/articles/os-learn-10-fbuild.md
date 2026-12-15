@@ -102,7 +102,7 @@ Most build tools describe the graph in a special format (a `Makefile`, a `CMakeL
 
 **1. Definitions are lazy.** `NAME = expr` defines something that's computed the first time it's used, then remembered. So the order of definitions in a file doesn't matter, and nothing is computed unless something needs it. `NAME ~= expr` is the eager form, for when order does matter.
 
-```
+```fbuild
 GREETING = "hello {NAME}"     # uses NAME, defined below: fine
 NAME = "world"
 UNUSED = read([huge.txt])     # never read, since nothing uses UNUSED
@@ -110,7 +110,7 @@ UNUSED = read([huge.txt])     # never read, since nothing uses UNUSED
 
 **2. Commands are lists of words, not shell lines.** A backtick string is an **argument vector**: each word is a separate argument, and `{...xs}` splices a whole list in.
 
-```
+```fbuild
 `{CXX} {...CXXFLAGS} -c {s} -o {o}`
 ```
 
@@ -122,7 +122,7 @@ Why does that matter? In a shell line, a file name containing a space, a quote o
 
 **5. Conditions are guards.** `a when cond else b` is the if/else, and `where` gives local names:
 
-```
+```fbuild
 MODE = "release" when opts.release else "debug"
 cxx = (root, prefix, s) -> unit(s, o, `{CXX} {...CXXFLAGS} -c {s} -o {o}`) where o = object(root, prefix, s)
 ```
@@ -139,7 +139,7 @@ The OS's whole build is one funcbuild script of about 400 lines of code (670 wit
 
 Command-line options are declared as a schema, and `--help` comes for free:
 
-```
+```fbuild
 # filename: .fb
 opts = Parser<{
 	release:  {short: "-r", long: "--release", help: "optimized build (-O2, NDEBUG)", type: "bool"},
@@ -156,7 +156,7 @@ OUT  = "build/{MODE}"
 
 Compiler flags are lists built from other lists. The kernel's flags are ca's, plus what code running in ring 0 needs. Each of these was explained in an earlier part:
 
-```
+```fbuild
 # filename: .fb
 CXXFLAGS = concat(CA_FLAGS, List<
 	"-mcmodel=kernel", "-mno-red-zone", "-fno-pic", "-fno-pie", "-fno-stack-protector",
@@ -171,7 +171,7 @@ CXXFLAGS = concat(CA_FLAGS, List<
 
 A compilation unit is a small map: its source, its object, its command. Its real inputs come from the `.d` file the compiler wrote last time; if there's none yet (first build), the source alone:
 
-```
+```fbuild
 # filename: .fb
 made_deps = d -> filter(split(replace(replace(read(d), "\\\n", " "), "\n", " "), " "), x -> x != "" and not ends_with(x, ":"))
 deps      = u -> made_deps(d) where d = with_suffix(u.obj, ".d") when exists(d) else List<u.src>
@@ -209,7 +209,7 @@ The trick is to *turn the option into a file*:
 <figcaption>A stamp file turns a build option into something timestamps can see.</figcaption>
 </figure>
 
-```
+```fbuild
 # filename: .fb
 TESTS_STAMP = path("{OUT}/tests.stamp")
 TESTS_TEXT  = "RUNTESTS\n" when opts.tests else "no tests\n"
@@ -223,7 +223,7 @@ The script rewrites the stamp only when its text would change, and adds it to ev
 
 And then the entire build is one expression: stages run one after the other (`>>`), and inside each stage, everything runs in parallel:
 
-```
+```fbuild
 # filename: .fb
 run(
 	("compile", concat(CA_TASKS, KERNEL_TASKS, MODULE_TASKS, BOOT_TASKS, USER_CA_TASKS, RUNTIME_TASKS, PROGRAM_TASKS, FOLDER_TASKS, LIBRARY_TASKS, FBUILD_TASKS, TS_TASKS))
@@ -290,7 +290,7 @@ That's the order the earlier parts described: ca compiled twice (once for the ke
 
 A build script can also *write* files. The initrd (part 6), the archive of files the kernel boots on, is produced as assembly source by the script: one entry per file with its kind, permissions and path, and the file's bytes pulled in with the assembler's `.incbin` directive:
 
-```
+```fbuild
 # filename: .fb
 initrd_entry = (i, e) -> cat("\t.balign 8\n\t.long {e.kind}, 0{e.mode}, path_{i}_end - path_{i}, 0\n\t.quad data_{i}_end - data_{i}\n",
 	"path_{i}:\n\t.ascii \"{e.path}\"\npath_{i}_end:\n\t.byte 0\n\t.balign 8\ndata_{i}:\n", incbin(e), "data_{i}_end:\n")
@@ -334,7 +334,7 @@ The proxy (part 7) and the compositor (part 8) use it to read their configuratio
 
 What makes it a good configuration language is the type checker. The compositor ships a file declaring its types (`Desktop`, `Bind`, `Rule`...), and the default configuration requires it:
 
-```
+```fbuild
 # filename: /share/comp/default.fb
 require([/share/comp/comp.fb])
 
@@ -370,7 +370,7 @@ The builtins that aren't part of the core (regular expressions, file system help
 
 `/bin/fbuild` runs in the OS, with its plugins, and a small demo build exercises it: parallel steps, staleness, reading and writing files, and running commands, all with the programs of `/bin`:
 
-```
+```fbuild
 # filename: /share/fbuild/demo.fb
 SRC = path("in.txt")
 OUT = path("out.txt")

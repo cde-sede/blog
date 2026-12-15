@@ -613,7 +613,7 @@ The paint program in part 1's screenshot is a native client, and so is the runne
 
 The compositor's configuration is a funcbuild script (part 10), run by an interpreter embedded in `comp`:
 
-```
+```fbuild
 # filename: /share/comp/default.fb
 require([/share/comp/comp.fb])
 

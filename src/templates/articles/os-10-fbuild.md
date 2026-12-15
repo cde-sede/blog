@@ -25,7 +25,7 @@ The OS's whole build is one script of about 400 lines of code (670 with comments
 
 Command-line options are declared as a schema, and `--help` comes for free:
 
-```
+```fbuild
 # filename: .fb
 opts = Parser<{
 	release:  {short: "-r", long: "--release", help: "optimized build (-O2, NDEBUG)", type: "bool"},
@@ -40,7 +40,7 @@ OUT  = "build/{MODE}"
 
 Flags are lists built from other lists. The kernel's are ca's flags plus what ring 0 needs (no red zone, the kernel code model, no vector registers):
 
-```
+```fbuild
 # filename: .fb
 CA_FLAGS = concat(List<
 	"-std=c++2c", "-nostdinc++", "-fno-exceptions", "-fno-rtti",
@@ -58,7 +58,7 @@ CXXFLAGS = concat(CA_FLAGS, List<
 
 A compilation unit is a small map, and whether it needs rebuilding comes from the dependency file the compiler wrote last time (`-MMD`), so touching a header rebuilds only the files that include it:
 
-```
+```fbuild
 # filename: .fb
 cxx = (root, prefix, s) -> unit(s, o, `{CXX} {...CXXFLAGS} -c {s} -o {o}`) where o = object(root, prefix, s)
 
@@ -72,7 +72,7 @@ A unit that's up to date gives `nil`, and `run` skips it.
 
 Some build options don't touch any file, which plain timestamps can't see. Turning `-t` on or off changes a compiler flag for every kernel unit, so the script keeps a small stamp file whose contents say whether tests were on, rewrites it only when that changes, and makes every kernel unit depend on it:
 
-```
+```fbuild
 # filename: .fb
 TESTS_STAMP = path("{OUT}/tests.stamp")
 TESTS_TEXT  = "RUNTESTS\n" when opts.tests else "no tests\n"
@@ -82,7 +82,7 @@ kernel_task = u -> labelled(u) when FORCE or stale(u.obj, TESTS_STAMP, ...(deps(
 
 And then the whole build is one pipeline, each stage a parallel group, the stages in order:
 
-```
+```fbuild
 # filename: .fb
 run(
 	("compile", concat(CA_TASKS, KERNEL_TASKS, MODULE_TASKS, BOOT_TASKS, USER_CA_TASKS, RUNTIME_TASKS, PROGRAM_TASKS, FOLDER_TASKS, LIBRARY_TASKS, FBUILD_TASKS, TS_TASKS))
@@ -109,7 +109,7 @@ That's the order the earlier articles described: ca compiled twice, the kernel l
 
 The script does more than run commands. The initrd is generated as assembly *text* by the script itself: one entry per file with its kind, mode and path, then the file's bytes pulled in with `.incbin`:
 
-```
+```fbuild
 # filename: .fb
 initrd_entry = (i, e) -> cat("\t.balign 8\n\t.long {e.kind}, 0{e.mode}, path_{i}_end - path_{i}, 0\n\t.quad data_{i}_end - data_{i}\n",
 	"path_{i}:\n\t.ascii \"{e.path}\"\npath_{i}_end:\n\t.byte 0\n\t.balign 8\ndata_{i}:\n", incbin(e), "data_{i}_end:\n")
@@ -125,7 +125,7 @@ The interpreter is a library, and four programs of the OS link it in: the proxy,
 
 What makes it a good configuration language is the type checker. The compositor ships a file declaring its types:
 
-```
+```fbuild
 # filename: /share/comp/default.fb
 require([/share/comp/comp.fb])
 
@@ -157,7 +157,7 @@ Builtins that aren't part of the core (regular expressions, file system helpers,
 
 `/bin/fbuild` runs in the OS with its plugins, and `/share/fbuild/demo.fb` is a small build that exercises it: parallel steps, staleness, reading and writing files, and shell commands, all with the programs of `/bin`.
 
-```
+```fbuild
 # filename: /share/fbuild/demo.fb
 SRC = path("in.txt")
 OUT = path("out.txt")

@@ -273,7 +273,7 @@ A few small programs make the stack usable:
 
 The proxy is configured in funcbuild (part 10), which it embeds as its configuration language:
 
-```
+```fbuild
 # filename: /etc/proxy.fb
 require([/share/proxy/proxy.fb])
 

@@ -105,7 +105,7 @@ The paint program from the first article is a native client. So is the runner.
 
 Like the proxy, the compositor's configuration is a funcbuild script. `comp` runs it with an embedded interpreter, copies out the globals it understands (`settings`, `desktops`, `bindings`, `rules`, `autostart`), and frees the interpreter. Here's a piece of the default:
 
-```
+```fbuild
 # filename: /share/comp/default.fb
 require([/share/comp/comp.fb])
 

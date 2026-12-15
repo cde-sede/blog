@@ -84,7 +84,7 @@ A few small programs make the stack usable:
 
 The proxy is a nice example of how the pieces fit together. It's configured with funcbuild, my build language, which the proxy embeds as its configuration language. Here's a configuration serving a directory:
 
-```
+```fbuild
 # filename: /etc/proxy.fb
 require([/share/proxy/proxy.fb])
 

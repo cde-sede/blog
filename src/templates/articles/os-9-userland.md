@@ -69,7 +69,7 @@ For a while the system's shell was `ush`, a POSIX shell I wrote for it: a parser
 
 Command lines stay the default, and POSIX lines behave exactly as in sh. A line becomes funcbuild when it starts with `@`, defines something (`NAME = EXPR`), or after a `|>`. Backticks are fsh command lines whose value is a *process*, not text: it only runs when asked.
 
-```bash
+```fsh
 # filename: fsh
 @ `echo hello`                                # run it, show the value
 p = `echo one; echo two | cat`                 # defined, not run

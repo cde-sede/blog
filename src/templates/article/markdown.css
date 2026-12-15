@@ -177,6 +177,7 @@ pre {
 }
 
 .token.function,
+.token.builtin,
 .token.class-name,
 .token.property,
 .token.number {
@@ -185,7 +186,6 @@ pre {
 
 .token.string,
 .token.char,
-.token.builtin,
 .token.inserted {
 	color: var(--fg-color);
 }
@@ -211,6 +211,42 @@ pre {
 
 .token.italic {
 	font-style: italic;
+}
+
+/* funcbuild (src/prism-fbuild.js) */
+
+/* Names defined at top level, and the upper-case settings they usually are */
+.token.definition,
+.token.global {
+	color: var(--fg-color);
+	font-weight: bold;
+}
+
+/* Parameters, where-bindings, implicit arguments (.o) and captures (@deps) */
+.token.variable {
+	color: var(--primary-color);
+	font-style: italic;
+}
+
+/* Flow and structure: -> |> >> <- and ..., {} in strings, \n, globs in paths */
+.token.arrow,
+.token.spread,
+.token.interpolation-punctuation,
+.token.escape,
+.token.glob {
+	color: var(--accent-color);
+}
+
+/* fsh: the '@' that makes a line funcbuild, and sh.| handing a line back to the shell */
+.token.prompt,
+.token.handoff {
+	color: var(--accent-color);
+	font-weight: bold;
+}
+
+/* Options inside a command: -c, --release */
+.token.flag {
+	color: var(--primary-color);
 }
 
 .markdown h1,

@@ -19,6 +19,7 @@ import 'prismjs/components/prism-cpp.js';
 import 'prismjs/components/prism-rust.js';
 import 'prismjs/components/prism-makefile.js';
 import 'prismjs/components/prism-bash.js';
+import { highlightFsh } from './prism-fbuild.js';
 
 
 Prism.hooks.add('before-tokenize', function(env) {
@@ -69,7 +70,9 @@ function prismMarkdownItPlugin(md) {
 		const finalClass = (params.class || '') + spoilerClass;
 
 		const code = rawLines.join('\n');
-		const highlighted = Prism.highlight(code, Prism.languages[lang] || Prism.languages.plain, lang);
+		const highlighted = lang === 'fsh'
+			? highlightFsh(code)
+			: Prism.highlight(code, Prism.languages[lang] || Prism.languages.plain, lang);
 
 		return `
 		<div class="code-wrapper${spoilerClass}">

@@ -458,6 +458,9 @@ export const langIcons = {
 	cpp:                     "cplusplus-original.svg",
 	asm:                     "gcc-original.svg",
 	ini:                     "linux-original.svg",
+	fbuild:                  "fbuild.svg",
+	fb:                      "fbuild.svg",
+	fsh:                     "fbuild.svg",
 
 	default:                 "default.svg",
 };
