@@ -508,7 +508,7 @@
 						"value": "articles/os-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-2-boot": {
@@ -538,7 +538,7 @@
 						"value": "articles/os-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-3-memory": {
@@ -568,7 +568,7 @@
 						"value": "articles/os-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-4-threads": {
@@ -598,7 +598,7 @@
 						"value": "articles/os-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-5-syscalls": {
@@ -628,7 +628,7 @@
 						"value": "articles/os-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-6-storage": {
@@ -658,7 +658,7 @@
 						"value": "articles/os-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-7-network": {
@@ -688,7 +688,7 @@
 						"value": "articles/os-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-8-screen": {
@@ -718,7 +718,7 @@
 						"value": "articles/os-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-9-userland": {
@@ -748,7 +748,7 @@
 						"value": "articles/os-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-10-fbuild": {
@@ -778,7 +778,7 @@
 						"value": "articles/os-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-11-lessons": {
@@ -808,7 +808,7 @@
 						"value": "articles/os-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-12-personal": {
@@ -838,7 +838,7 @@
 						"value": "articles/os-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		}
 	},
@@ -883,7 +883,7 @@
 						"value": "articles/os-learn-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-learn-2-boot": {
@@ -913,7 +913,7 @@
 						"value": "articles/os-learn-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-learn-3-memory": {
@@ -943,7 +943,7 @@
 						"value": "articles/os-learn-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-learn-4-threads": {
@@ -973,7 +973,7 @@
 						"value": "articles/os-learn-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-learn-5-syscalls": {
@@ -1003,7 +1003,7 @@
 						"value": "articles/os-learn-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-learn-6-storage": {
@@ -1033,7 +1033,7 @@
 						"value": "articles/os-learn-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-learn-7-network": {
@@ -1063,7 +1063,7 @@
 						"value": "articles/os-learn-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-learn-8-screen": {
@@ -1093,7 +1093,7 @@
 						"value": "articles/os-learn-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-learn-9-userland": {
@@ -1123,7 +1123,7 @@
 						"value": "articles/os-learn-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-learn-10-fbuild": {
@@ -1153,7 +1153,7 @@
 						"value": "articles/os-learn-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-learn-11-lessons": {
@@ -1183,7 +1183,7 @@
 						"value": "articles/os-learn-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		},
 		"os-learn-12-personal": {
@@ -1213,7 +1213,7 @@
 						"value": "articles/os-learn-series.md"
 					}
 				},
-				"template": "{{md}}\n{{series}}"
+				"template": "{{md}}\n<section class=\"series\">\n{{series}}\n</section>"
 			}
 		}
 	},
