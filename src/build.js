@@ -86,6 +86,30 @@ function prismMarkdownItPlugin(md) {
 	};
 }
 
+// Give every heading a stable id (slug of its text) so sections can be linked
+// to and the table of contents can point at them. Ids are unique per document.
+function headingIds(md) {
+	const slugify = s => s.toLowerCase()
+		.normalize('NFD').replace(/[̀-ͯ]/g, '')
+		.replace(/[^\w\s-]/g, '')
+		.trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-') || 'section';
+
+	md.core.ruler.push('heading_ids', state => {
+		const used = new Set();
+		state.tokens.forEach((token, i) => {
+			if (token.type !== 'heading_open' || token.attrGet('id')) return;
+			const inline = state.tokens[i + 1];
+			const text = inline.children
+				.filter(t => t.type === 'text' || t.type === 'code_inline')
+				.map(t => t.content).join('');
+			let id = slugify(text), n = 2;
+			while (used.has(id)) id = `${slugify(text)}-${n++}`;
+			used.add(id);
+			token.attrSet('id', id);
+		});
+	});
+}
+
 function wrapWithMarkdownDiv(md) {
 	const originalRender = md.render;
 	md.render = function (...args) {
@@ -96,6 +120,7 @@ function wrapWithMarkdownDiv(md) {
 
 const mdConverter = new MarkdownIt({ html: true, highlight: () => '' })
 	.use(prismMarkdownItPlugin)
+	.use(headingIds)
 	.use(wrapWithMarkdownDiv)
 	.use(markdownItKatex, { throwOnError: false, trust: true, strict: false});
 

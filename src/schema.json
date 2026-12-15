@@ -50,7 +50,8 @@
 		"excerpts": { "type": "file", "value": "article/excerpt.css" },
 		"articles": { "type": "file", "value": "article/articles.css" },
 		"markdown": { "type": "file", "value": "article/markdown.css" },
-		"katex": { "type": "file", "value": "article/katex.css" }
+		"katex": { "type": "file", "value": "article/katex.css" },
+		"toc": { "type": "file", "value": "article/toc.css" }
 	},
 
 
@@ -285,7 +286,8 @@
 			{ "type": "file", "value": "utils.js" },
 			{ "type": "file", "value": "themes/picker.js" },
 			{ "type": "file", "value": "article/fade-in.js" },
-			{ "type": "file", "value": "article/spoiler.js" }
+			{ "type": "file", "value": "article/spoiler.js" },
+			{ "type": "file", "value": "article/toc.js" }
 		],
 		"filename": "entry.js",
 		"output": "bundle.js"
