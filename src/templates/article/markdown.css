@@ -1,46 +1,81 @@
 .code-wrapper {
-	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 	border: 1px solid var(--code-border-color);
-	border-radius: 6px;
+	border-radius: 8px;
 	overflow: hidden;
-	margin: 1em 0;
+	margin: 1.2em 0;
 }
 
+/* Thin bar above each code block: language icon, filename, copy button */
 .code-header {
 	position: relative;
-	background: var(--primary-color);
-	color: var(--code-bg-color);
-	font-family: monospace;
-	padding: 0.4em 0.8em;
-	font-size: 0.85em;
-	border-bottom: 1px solid var(--code-border-color);
-
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.5em;
+	padding: 0.3em 0.5em 0.3em 0.9em;
+	background: color-mix(in srgb, var(--code-border-color) 40%, var(--code-bg-color));
+	border-bottom: 1px solid var(--code-border-color);
+	color: var(--code-fg-color);
+	font-family: monospace;
+	font-size: 0.72em;
+	line-height: 1.4;
+}
+
+.code-header > div {
+	display: flex;
+	align-items: center;
+	gap: 0.55em;
+	min-width: 0;
+}
+
+.code-filename {
+	opacity: 0.75;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 .copy-button {
-	background: var(--text-color);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.3em 0.45em;
+	border: none;
+	border-radius: 5px;
+	background: transparent;
+	color: var(--code-fg-color);
+	font-size: 1em;
+	opacity: 0.45;
+	cursor: pointer;
+	transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.code-wrapper:hover .copy-button {
+	opacity: 0.75;
+}
+
+.copy-button:hover,
+.copy-button:focus-visible {
+	opacity: 1;
+	background: color-mix(in srgb, var(--code-fg-color) 12%, transparent);
 }
 
 .copy-popup {
-  position: absolute;
-  bottom: -1.5em;
-  right: 0.5em;
-  background: var(--bg-color);
-  color: var(--code-fg-color);
-  font-size: 0.75em;
-  padding: 0.25em 0.5em;
-  border-radius: 4px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
+	position: absolute;
+	top: 50%;
+	right: 2.6em;
+	transform: translateY(-50%);
+	color: var(--accent-color);
+	font-size: 0.95em;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
 }
 
 .copy-popup.show {
-  opacity: 1;
+	opacity: 1;
 }
 
 .code-wrapper pre {
@@ -83,10 +118,16 @@ div.code-wrapper.spoiler > pre > code > * > * {
 	opacity: 0;
 }
 
-.code-header .code-icon {
-	width: 1em;
-	height: 1em;
-	vertical-align: middle;
+/* Beat the generic ".markdown img" rule (block, margins, border, shadow) */
+.markdown .code-header .code-icon {
+	display: block;
+	flex-shrink: 0;
+	width: 1.15em;
+	height: 1.15em;
+	margin: 0;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
 }
 
 /*
