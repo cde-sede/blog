@@ -188,7 +188,7 @@ A **memory leak** is memory that's allocated and never given back. In a kernel, 
 
 ### Testing the tests
 
-A test that passes proves little if it would also pass when the code is broken. So a test only counts once I've seen it **fail**. For most features, I broke the code on purpose (removed a check, skipped taking a lock, left a section writable that should be read-only, treated shared pages as copy-on-write) and confirmed that a test caught it. This is called **mutation testing**.
+A test that passes proves little if it would also pass when the code is broken. So a test only counts once I've seen it **fail**. For most features, I broke the code on purpose (removed a check, skipped taking a lock, left a section writable that should be read-only, treated shared pages as copy-on-write) and confirmed that a test caught it. This is called **mutation testing**. Checking the tests this way, and checking that their expected answers came from somewhere other than the code being tested, is where I used AI the most (part 12).
 
 <figure class="diagram">
 <svg viewBox="0 0 760 210" role="img" aria-label="Mutation testing: the real code passes the test; a deliberately broken copy must fail it; if the broken copy passes, the test is too weak">

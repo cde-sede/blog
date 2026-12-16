@@ -129,6 +129,8 @@ This isn't a Linux clone, and it isn't trying to be a production kernel. Where i
 
 It's also single-CPU on purpose. Scheduler state is protected by turning interrupts off, which is only correct with one CPU. SMP is the largest piece of work left: per-CPU run queues, TLB shootdowns, per-CPU descriptor tables. The design keeps it possible (locks are spinlocks even though nothing contends them yet, and the heap is pinned per CPU through one binding), but none of it is done.
 
+I used AI on this project, and in some places a lot: for the tests, for user programs, and for ca's boilerplate and its constants. It didn't write a single complete file of the kernel. Part 12 goes through where it was used and where it wasn't.
+
 ## The plan
 
 Each article takes one layer, from the first instruction the BIOS runs up to the compositor, and spends most of its time on the parts that aren't in the usual tutorials:

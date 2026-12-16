@@ -433,6 +433,18 @@ Part 1 introduced it: ca programs are plain **static Linux executables**, with n
 
 If I had to name one decision that saved more time than any other, it's that one. Every test program I wrote ran on my desktop first. Linux became the oracle: if a test passed there and failed in my kernel, the bug was mine, no discussion. No arguing with myself about whether the test was wrong. That one property turned weeks of uncertainty into minutes of diffing.
 
+## Where AI helped, and where it didn't
+
+I used AI on this project, a lot in some places and very little in others.
+
+**The kernel.** AI didn't write a single complete file of the kernel. I did consult it, on more questions than I could recap here, and some lines started as an answer to one of them. But every kernel file was written by me.
+
+**ca's boilerplate.** Boilerplate is code that has to exist but that involves no real decisions. ca has a lot of it, and outside the kernel AI wrote much of it: primitives like `atomic` (operations the processor performs in one indivisible step) and the integer types, the wrappers that make system calls (part 5), and almost every constant that has to agree with an operating system: system call numbers, flags, the layouts of the structures the kernel and programs exchange, and error codes. That work needs precision, not invention, and a wrong constant doesn't stay hidden for long here. The same programs run on Linux (part 1), so a value that disagrees with the real system shows up as soon as a test calls it.
+
+**User programs.** I used AI pretty liberally for the programs in user space (part 9). The kernel and ca are what this project tests, and the programs are how they get exercised.
+
+**The tests.** This is where it helped most, and not by writing tests faster. A test written by reading the code tends to assert what the code *does*. It then *pins* today's behavior, bugs included: it passes now, and it will complain if anyone fixes the bug. I used AI to check that each test was checking what's *correct* instead: that its expected values came from a specification, an oracle or Linux, not from my own implementation, and that it would fail if the code were broken. Part 11's oracles and mutation testing are where that checking happens.
+
 ## What surprised me most
 
 GCC needed surprisingly little. I expected porting a compiler to be its own project. It was `vfork` (a cheaper fork for starting each compiler stage), `PT_INTERP` (starting the dynamic loader named in a program's header), `membarrier` (a memory-barrier call), and the idle fix. Everything else was already there, because weeks of chasing Linux compatibility one program at a time had quietly built the floor it needed to stand on.

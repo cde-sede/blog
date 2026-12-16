@@ -348,6 +348,8 @@ This isn't a copy of Linux, and it isn't trying to be a production kernel. Where
 
 It also runs on **one CPU**, on purpose. Modern PCs have several cores, and a kernel that uses them all has to deal with several of them touching the same data at the same instant. With one CPU, the kernel can protect its most important data simply by turning interrupts off for a moment, as part 4 explains. Supporting several CPUs is the biggest piece of work left. The code was written to keep it possible, but none of it is done.
 
+And it wasn't written without help. I used AI on this project, and in some places a lot: for the tests, for user programs, and for ca's boilerplate and its constants. It didn't write a single complete file of the kernel. Part 12 goes through where it was used and where it wasn't.
+
 ## The road ahead
 
 Each part takes one layer, from the bottom up:
