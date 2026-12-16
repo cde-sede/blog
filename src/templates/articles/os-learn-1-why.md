@@ -36,7 +36,7 @@ Here's the difference between the two styles of error handling, since it comes u
 <text x="180" y="137" text-anchor="middle">load_config()</text>
 <rect x="60" y="180" width="240" height="44" rx="6" class="box"/>
 <text x="180" y="207" text-anchor="middle">open_file() throws</text>
-<path d="M300,202 C350,202 350,62 302,62" class="line accent-line" marker-end="url(#m1b)"/>
+<path d="M300,202 C350,202 350,62 320,62 L302,62" class="line accent-line" marker-end="url(#m1b)"/>
 <text x="356" y="137" class="small muted">jumps</text>
 <text x="356" y="153" class="small muted">over it</text>
 <rect x="450" y="40" width="240" height="44" rx="6" class="box"/>

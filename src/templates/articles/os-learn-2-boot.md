@@ -381,7 +381,7 @@ There's a catch: some BIOSes reload segment registers during their calls, which 
 <rect x="560" y="40" width="190" height="60" rx="6" class="accent"/>
 <text x="655" y="66" text-anchor="middle">kernel file</text>
 <text x="655" y="86" text-anchor="middle" class="small mono">16 MiB and up</text>
-<path d="M655,100 C655,150 70,150 70,104" class="line dashed" marker-end="url(#m2d)"/>
+<path d="M655,100 C655,150 70,150 70,118.5 L70,104" class="line dashed" marker-end="url(#m2d)"/>
 <text x="380" y="160" text-anchor="middle" class="small muted">repeat until the whole file is copied</text>
 </svg>
 <figcaption>The BIOS can only write low memory, so every chunk goes through a buffer below 1 MiB.</figcaption>

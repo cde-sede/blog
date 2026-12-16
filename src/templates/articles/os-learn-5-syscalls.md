@@ -161,7 +161,7 @@ To run a handler, the kernel has to interrupt the program wherever it is, run th
 <rect x="600" y="40" width="150" height="56" rx="6" class="accent"/>
 <text x="675" y="64" text-anchor="middle" class="small">rt_sigreturn:</text>
 <text x="675" y="82" text-anchor="middle" class="small">frame restored</text>
-<path d="M675,96 C675,160 85,160 85,100" class="line dashed" marker-end="url(#m5c)"/>
+<path d="M675,96 C675,160 85,160 85,114.5 L85,100" class="line dashed" marker-end="url(#m5c)"/>
 <text x="380" y="190" text-anchor="middle" class="small muted">the program resumes at the exact instruction where it was interrupted</text>
 </svg>
 <figcaption>A signal handler runs in the middle of a program, then everything is put back.</figcaption>
@@ -267,7 +267,7 @@ Most FreeBSD system calls do the same work as a Linux call, with different numbe
 <rect x="610" y="40" width="140" height="70" rx="6" class="accent"/>
 <text x="680" y="66" text-anchor="middle">translate out</text>
 <text x="680" y="88" text-anchor="middle" class="small">FreeBSD's struct</text>
-<path d="M680,110 C680,170 90,170 90,114" class="line dashed" marker-end="url(#m5d)"/>
+<path d="M680,110 C680,170 90,170 90,128.5 L90,114" class="line dashed" marker-end="url(#m5d)"/>
 <text x="380" y="196" text-anchor="middle" class="small">result: carry flag set on error, FreeBSD's error numbers, FreeBSD's structure layout</text>
 <text x="380" y="216" text-anchor="middle" class="small muted">structures pass through a scratch area of the program's memory to be converted</text>
 </svg>

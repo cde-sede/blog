@@ -290,8 +290,8 @@ The usual design for a kernel heap, and the one ca's heap uses, is based on **si
 <rect x="596" y="96" width="70" height="40" rx="3" class="accent"/>
 <rect x="668" y="96" width="70" height="40" rx="3" class="box"/>
 </g>
-<path d="M199,136 C199,190 343,190 343,140" class="line dashed" marker-end="url(#m3c)"/>
-<path d="M343,136 C343,190 415,190 415,140" class="line dashed" marker-end="url(#m3c)"/>
+<path d="M199,136 C199,190 343,190 343,154.5 L343,140" class="line dashed" marker-end="url(#m3c)"/>
+<path d="M343,136 C343,190 415,190 415,154.5 L415,140" class="line dashed" marker-end="url(#m3c)"/>
 <text x="20" y="216" class="small muted">free slots are chained in a list: allocating pops the head, freeing pushes it back;</text>
 <text x="20" y="236" class="small muted">one mark bit per slot catches a slot freed twice</text>
 </svg>
@@ -390,7 +390,7 @@ The first time the program touches a page in that range, the processor faults (n
 <text x="665" y="64" text-anchor="middle" class="small">in a reservation?</text>
 <text x="665" y="84" text-anchor="middle" class="small">zeroed frame, map it,</text>
 <text x="665" y="102" text-anchor="middle" class="small">retry the instruction</text>
-<path d="M665,110 C665,170 280,170 280,114" class="line dashed" marker-end="url(#m3d)"/>
+<path d="M665,110 C665,170 280,170 280,128.5 L280,114" class="line dashed" marker-end="url(#m3d)"/>
 <text x="470" y="186" text-anchor="middle" class="small muted">the write runs again, and succeeds; only touched pages ever use memory</text>
 </svg>
 <figcaption>Demand paging: memory is promised at <code>mmap</code> and delivered on first use.</figcaption>
