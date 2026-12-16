@@ -213,6 +213,71 @@
 		transition: color 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
 	}
 
+	/* Folded lists: an h2's h3s, another part's sections. They unfold when
+	   their item holds the current section (.open), has been hovered
+	   (.hovered; toc.js decides when, and when they fold back) or holds the
+	   keyboard focus. */
+	.toc-sub {
+		display: grid;
+		grid-template-rows: 0fr;
+		transition: grid-template-rows 0.25s ease;
+	}
+
+	.toc-sub > ol {
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	.has-sub:is(.open, .hovered, :focus-within) > .toc-sub {
+		grid-template-rows: 1fr;
+	}
+
+	/* A chevron on every item that has a folded list: pointing right while
+	   folded, down when unfolded. */
+	.has-sub > a::after {
+		content: '';
+		flex: none;
+		width: 0.38em;
+		height: 0.38em;
+		margin: 0 0.25em 0 auto;
+		border-right: 1.5px solid currentColor;
+		border-bottom: 1.5px solid currentColor;
+		opacity: 0.5;
+		transform: rotate(-45deg);
+		transition: transform 0.25s ease;
+	}
+
+	.has-sub:is(.open, .hovered, :focus-within) > a::after {
+		transform: rotate(45deg);
+	}
+
+	/* Section links are blocks; the h2s with a chevron become a row for it. */
+	.toc-sections .has-sub > a {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+	}
+
+	.toc-part.has-sub > a {
+		align-items: baseline;
+	}
+
+	.toc-part.has-sub > a::after {
+		align-self: center;
+	}
+
+	/* Another part's sections, under its title. Their vertical margins count
+	   in the folded height, so they're only there while unfolded. */
+	.toc-part > .toc-sub > .toc-sections {
+		margin: 0 0 0 1.3em;
+		transition: margin 0.25s ease;
+	}
+
+	.toc-part.hovered > .toc-sub > .toc-sections,
+	.toc-part:focus-within > .toc-sub > .toc-sections {
+		margin-block: 0.4em 0.8em;
+	}
+
 	.toc-sections .toc-h3 a {
 		padding-left: 2em;
 		font-size: 0.92em;
