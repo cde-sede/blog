@@ -103,12 +103,15 @@
 	}
 
 	.toc {
+		--toc-muted: color-mix(in srgb, var(--text-color) 78%, var(--bg-color));
+		--toc-number-width: 2em;
 		display: block;
 		position: sticky;
 		top: 0;
 		align-self: start;
 		max-height: 100vh;
 		overflow-y: auto;
+		scrollbar-gutter: stable;
 		box-sizing: border-box;
 		padding: 2rem 0.5rem 2rem 0;
 		font-size: 0.75em;
@@ -149,68 +152,54 @@
 	}
 
 	.toc-title {
-		font-family: Montserrat;
-		font-size: 0.8em;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--secondary-color);
-		margin-bottom: 0.8em;
+		font-size: 0.95em;
+		line-height: 1.35;
+		color: var(--accent-color);
+		margin-bottom: 1.5em;
 	}
 
-	/* Parts of a series */
+	/* Parts of a series: a column of numbers, a column of titles */
 	.toc-part > a {
 		display: flex;
-		gap: 0.6em;
-		padding: 0.35em 0.5em;
-		border-radius: 6px;
+		padding: 0.45em 0;
 		line-height: 1.35;
-		color: var(--text-color);
-		opacity: 0.75;
-		transition: opacity 0.2s ease, background-color 0.2s ease;
+		color: var(--toc-muted);
+		transition: color 0.2s ease;
 	}
 
 	.toc-part > a:hover {
-		opacity: 1;
-		background: color-mix(in srgb, var(--text-color) 6%, transparent);
+		color: var(--fg-color);
 	}
 
 	.toc-part-number {
-		flex: 0 0 1.4em;
-		text-align: right;
-		font-family: monospace;
-		color: var(--secondary-color);
+		flex: 0 0 var(--toc-number-width);
+		font-weight: 600;
 	}
 
 	.toc-part.current > a {
-		opacity: 1;
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--fg-color);
-		background: color-mix(in srgb, var(--accent-color) 14%, transparent);
 	}
 
 	.toc-part.current .toc-part-number {
 		color: var(--accent-color);
 	}
 
-	/* Sections of the article: alone, or under the current part */
-	.toc-sections {
-		border-left: 1px solid var(--border-color);
-	}
-
+	/* Sections of the article: alone, or under the current part, where their
+	   rail lines up with the part's title. The rail is made of the links' own
+	   left borders, so the active one colors its stretch of it. */
 	.toc-part .toc-sections {
-		margin: 0.4em 0 0.8em 1.3em;
+		margin: 0.4em 0 0.8em var(--toc-number-width);
 	}
 
 	.toc-sections a {
 		display: block;
-		margin-left: -1px;
-		padding: 0.3em 0 0.3em 1em;
-		border-left: 2px solid transparent;
+		padding: 0.35em 0 0.35em 1em;
+		border-left: 3px solid var(--border-color);
+		font-size: 0.9em;
 		line-height: 1.35;
-		color: var(--text-color);
-		opacity: 0.7;
-		transition: color 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+		color: var(--toc-muted);
+		transition: color 0.2s ease, border-color 0.2s ease;
 	}
 
 	/* Folded lists: an h2's h3s, another part's sections. They unfold when
@@ -232,44 +221,10 @@
 		grid-template-rows: 1fr;
 	}
 
-	/* A chevron on every item that has a folded list: pointing right while
-	   folded, down when unfolded. */
-	.has-sub > a::after {
-		content: '';
-		flex: none;
-		width: 0.38em;
-		height: 0.38em;
-		margin: 0 0.25em 0 auto;
-		border-right: 1.5px solid currentColor;
-		border-bottom: 1.5px solid currentColor;
-		opacity: 0.5;
-		transform: rotate(-45deg);
-		transition: transform 0.25s ease;
-	}
-
-	.has-sub:is(.open, .hovered, :focus-within) > a::after {
-		transform: rotate(45deg);
-	}
-
-	/* Section links are blocks; the h2s with a chevron become a row for it. */
-	.toc-sections .has-sub > a {
-		display: flex;
-		align-items: center;
-		gap: 0.5em;
-	}
-
-	.toc-part.has-sub > a {
-		align-items: baseline;
-	}
-
-	.toc-part.has-sub > a::after {
-		align-self: center;
-	}
-
 	/* Another part's sections, under its title. Their vertical margins count
 	   in the folded height, so they're only there while unfolded. */
 	.toc-part > .toc-sub > .toc-sections {
-		margin: 0 0 0 1.3em;
+		margin: 0 0 0 var(--toc-number-width);
 		transition: margin 0.25s ease;
 	}
 
@@ -280,17 +235,16 @@
 
 	.toc-sections .toc-h3 a {
 		padding-left: 2em;
-		font-size: 0.92em;
+		font-size: 0.85em;
 	}
 
 	.toc-sections a:hover {
-		opacity: 1;
 		color: var(--fg-color);
 	}
 
 	.toc-sections a.active {
-		opacity: 1;
-		color: var(--accent-color);
+		font-weight: 600;
+		color: var(--fg-color);
 		border-left-color: var(--accent-color);
 	}
 }
