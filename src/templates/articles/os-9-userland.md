@@ -14,8 +14,6 @@ The build puts each program from `user/` into `/bin` (test programs go into `/li
 
 The init system is called **caim**, and it follows systemd's model: units with dependencies, started in parallel when possible, supervised, and logged.
 
-A word on names, since the editor below has the same kind: caim and dan are Gaelic words (a *caim* is an encircling prayer of protection, *dàn* a poem). I picked Gaelic at random to name programs. I don't find the names especially elegant or smart, but they're okay for now.
-
 Units live in `/etc/units` as ini files. Here's the one that shows the login screen:
 
 ```ini
@@ -86,23 +84,23 @@ printf 'x\ny\n' |> p -> p.lines() sh.| cat     # back to the shell with sh.|
 
 fsh is `/bin/sh` in the OS, everyone's default shell, and the compositor's terminal. It also builds for Linux now, as a static binary on ca's runtime.
 
-## dan, the editor
+## offcut, the editor
 
-**dan** is a modal editor. Its keys come from my Neovim configuration (the leader is `;`), and it has an Emacs side too (a minibuffer with `M-x`, a kill ring, keyboard macros, `compile` with jumping to errors).
+**offcut** is a modal editor. Its keys come from my Neovim configuration (the leader is `;`), and it has an Emacs side too (a minibuffer with `M-x`, a kill ring, keyboard macros, `compile` with jumping to errors).
 
-![dan with the language server](images/os/dan-lsp.png)
+![offcut with the language server](images/os/offcut-lsp.png)
 
 It's not small. It has an undo tree with swap files, splits and tabs, a terminal buffer (a pseudo terminal with the shared terminal emulator) and floating terminals, syntax highlighting with regex rules or **tree-sitter** grammars (vendored, with a small shim providing the few C library functions tree-sitter needs on top of ca's runtime), and an **LSP client** with diagnostics, completion, hover, signature help, rename, code actions, formatting, inlay hints and references.
 
-Its scripting language is funcbuild again: `~/.danrc.fb` configures it, and plugins register commands and keys. The screenshot shows dan editing a funcbuild file with `fbuildd`, funcbuild's language server, running inside the OS: completion, and a diagnostic on the current line.
+Its scripting language is funcbuild again: `~/.offcutrc.fb` configures it, and plugins register commands and keys. The screenshot shows offcut editing a funcbuild file with `fbuildd`, funcbuild's language server, running inside the OS: completion, and a diagnostic on the current line.
 
-dan draws on the controlled screen inside the OS, and has terminal, X11/Wayland and web front ends outside it. Both dan and fsh were born in the OS's tree and later moved into trees of their own; the OS's build compiles them from there.
+offcut draws on the controlled screen inside the OS, and has terminal, X11/Wayland and web front ends outside it. Both offcut and fsh were born in the OS's tree and later moved into trees of their own; the OS's build compiles them from there.
 
 ## Funcbuild inside the OS
 
 funcbuild itself runs in the OS: `/bin/fbuild`, with its plugins as shared objects in `/lib/fbuild`, loaded through ca's dynamic loader. Porting it is how the kernel got file-backed `mmap`, `process_vm_readv` and `/proc/ID/auxv`. Its live progress view is drawn with escape sequences, which the console interprets.
 
-That's four programs embedding the same interpreter (fsh, dan, the compositor and the proxy), each using it as a configuration or scripting language, plus the build tool itself.
+That's four programs embedding the same interpreter (fsh, offcut, the compositor and the proxy), each using it as a configuration or scripting language, plus the build tool itself.
 
 ## GCC inside the OS
 

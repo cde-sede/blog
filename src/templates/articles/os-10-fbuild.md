@@ -143,11 +143,11 @@ bindings = List<
 
 **As half of a shell** (fsh, part 9), the interpreter needed more: parsing a *fragment* of a line that stops at the shell's operators (`sh.|`, `sh.||`), handing backtick bodies to the shell's own command parser, keeping one type-checking session across every line typed, and lazy *streams* so that `.lines()` on a process can be read as it writes. Those went into funcbuild's embedding API one by one as fsh needed them.
 
-**As an editor's scripting language** (dan), it adds host objects: buffers, windows and keys are C++ objects the scripts call methods on. A file of typed stubs, read through a `#require` comment, tells the language server what those objects offer, so scripts get completion and type errors even though the real methods live in C++.
+**As an editor's scripting language** (offcut), it adds host objects: buffers, windows and keys are C++ objects the scripts call methods on. A file of typed stubs, read through a `#require` comment, tells the language server what those objects offer, so scripts get completion and type errors even though the real methods live in C++.
 
 ## The language server
 
-`fbuildd` is funcbuild's language server: diagnostics from the type checker as you type, hover with each name's type, completion, go-to-definition (into required files too), and the hint files above. dan uses it for `.fb` files, inside the OS as well as outside, which means editing the compositor's configuration in the OS gets type errors before saving.
+`fbuildd` is funcbuild's language server: diagnostics from the type checker as you type, hover with each name's type, completion, go-to-definition (into required files too), and the hint files above. offcut uses it for `.fb` files, inside the OS as well as outside, which means editing the compositor's configuration in the OS gets type errors before saving.
 
 ## Plugins
 

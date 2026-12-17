@@ -356,11 +356,11 @@ fsh (part 9) asked much more of the interpreter: parsing a *fragment* of a line 
 
 ### As an editor's scripting language
 
-dan (part 9) adds **host objects**: buffers, windows and keys are C++ objects that scripts call methods on. But a type checker can't see inside C++. So dan ships a file of typed **stubs**, funcbuild declarations of each object's methods with no body, and scripts read it through a `#require` comment. The language server then knows what those objects offer, and scripts get completion and type errors even though the real methods live in C++.
+offcut (part 9) adds **host objects**: buffers, windows and keys are C++ objects that scripts call methods on. But a type checker can't see inside C++. So offcut ships a file of typed **stubs**, funcbuild declarations of each object's methods with no body, and scripts read it through a `#require` comment. The language server then knows what those objects offer, and scripts get completion and type errors even though the real methods live in C++.
 
 ## The language server
 
-Part 9 introduced the Language Server Protocol. `fbuildd` is funcbuild's language server: diagnostics from the type checker as you type, hover showing each name's type, completion, go-to-definition (into required files too), and the stub files above. dan uses it for `.fb` files, inside the OS as well as outside, so editing the compositor's configuration in the OS shows type errors before you even save.
+Part 9 introduced the Language Server Protocol. `fbuildd` is funcbuild's language server: diagnostics from the type checker as you type, hover showing each name's type, completion, go-to-definition (into required files too), and the stub files above. offcut uses it for `.fb` files, inside the OS as well as outside, so editing the compositor's configuration in the OS shows type errors before you even save.
 
 ## Plugins
 

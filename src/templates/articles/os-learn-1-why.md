@@ -293,7 +293,7 @@ Here's the size of the parts that exist to test ca, in lines of code (blank line
 
 Inside the kernel, the biggest part by far is processes and system calls (about 12,000 lines, much of it compatibility with Linux and FreeBSD). Then come the console, the drivers and the file systems at about 4,000 lines each, and ACPI (the part that reads the machine's hardware description) and networking at about 3,500 and 3,300.
 
-Userland is counted apart, because much of it isn't there to exercise the kernel: it's software I wrote for my own daily use, which happens to run on this OS too. The programs and libraries in the OS's own tree (the service manager, the compositor, the login screen, the small tools) are about 24,000 lines. The shell, fsh, is about 10,000 and the editor, dan, about 73,000. Both build for Linux as well, and they're what I actually use.
+Userland is counted apart, because much of it isn't there to exercise the kernel: it's software I wrote for my own daily use, which happens to run on this OS too. The programs and libraries in the OS's own tree (the service manager, the compositor, the login screen, the small tools) are about 24,000 lines. The shell, fsh, is about 10,000 and the editor, offcut, about 73,000. Both build for Linux as well, and they're what I actually use.
 
 ## How you build and run an operating system
 

@@ -105,7 +105,7 @@ And what tests it:
 | Test tooling on the host (QEMU driver, image builders, oracles) | about 2,000 of Python and shell |
 | Test scripts driving whole boots (`.qt` files) | about 3,800 |
 
-Userland is counted apart, because a good part of it isn't there to exercise the kernel: it's software I wrote mainly for my own daily use, which happens to run on this OS too. The programs and libraries in the OS's tree (the init system, the compositor, the login screen, the small tools, the old POSIX shell) are about 24,000 lines. The shell, fsh, is about 10,000 lines and the editor, dan, about 73,000. Both live in their own trees, build for Linux as well, and are what I actually use. funcbuild, the build tool, is a separate project of its own.
+Userland is counted apart, because a good part of it isn't there to exercise the kernel: it's software I wrote mainly for my own daily use, which happens to run on this OS too. The programs and libraries in the OS's tree (the init system, the compositor, the login screen, the small tools, the old POSIX shell) are about 24,000 lines. The shell, fsh, is about 10,000 lines and the editor, offcut, about 73,000. Both live in their own trees, build for Linux as well, and are what I actually use. funcbuild, the build tool, is a separate project of its own.
 
 The kernel splits up like this, roughly: processes and system calls are the biggest part (12k lines, a lot of it Linux and FreeBSD compatibility), then the console, the drivers and the file systems at about 4k each, then ACPI and networking at about 3.5k and 3.3k.
 

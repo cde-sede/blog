@@ -42,7 +42,7 @@ Every program is a **static** executable: all the code it uses, including ca, is
 
 After booting, the kernel starts exactly one program: `/bin/init`, which becomes **process 1**. Everything else descends from it. Its job is to bring the system up (mount disks, start background services, show the login screen), keep it running (restart what crashes, collect what exits), and bring it down cleanly at shutdown.
 
-This system's process 1 is called **caim**. (caim and the editor dan are Gaelic words: a *caim* is an encircling prayer of protection, *dàn* a poem. I picked Gaelic at random to name programs.) It follows the model of **systemd**, Linux's most common service manager: everything it manages is a **unit**, described in a small text file.
+This system's process 1 is called **caim**. It follows the model of **systemd**, Linux's most common service manager: everything it manages is a **unit**, described in a small text file.
 
 ### Units
 
@@ -272,22 +272,22 @@ Line by line: run a command and see its value; define `p` without running it; ru
 
 fsh is `/bin/sh` in the OS, everyone's default shell, and the compositor's terminal. It also builds for Linux, as a static binary on ca's runtime.
 
-## dan, the editor
+## offcut, the editor
 
-**dan** is a *modal* editor, in the family of vi and Neovim: keys mean different things in different modes (one mode to move and act on text, one to type it). Its key bindings come from my Neovim configuration, and it has an Emacs side too (a command minibuffer with `M-x`, a kill ring, keyboard macros, compiling and jumping to errors).
+**offcut** is a *modal* editor, in the family of vi and Neovim: keys mean different things in different modes (one mode to move and act on text, one to type it). Its key bindings come from my Neovim configuration, and it has an Emacs side too (a command minibuffer with `M-x`, a kill ring, keyboard macros, compiling and jumping to errors).
 
-![dan with the language server](images/os/dan-lsp.png)
+![offcut with the language server](images/os/offcut-lsp.png)
 
 It has an undo tree with swap files, splits and tabs, terminal buffers (a pseudo terminal, part 8) and floating terminals, and two kinds of language support worth explaining:
 
-- **Syntax highlighting with tree-sitter.** Instead of coloring text with regular expressions, tree-sitter *parses* the file into a syntax tree as you type, updating it incrementally, and highlighting queries pick colors from the tree. Tree-sitter is a C library, so dan carries it along with a small shim providing the few C library functions it needs on top of ca's runtime.
+- **Syntax highlighting with tree-sitter.** Instead of coloring text with regular expressions, tree-sitter *parses* the file into a syntax tree as you type, updating it incrementally, and highlighting queries pick colors from the tree. Tree-sitter is a C library, so offcut carries it along with a small shim providing the few C library functions it needs on top of ca's runtime.
 - **An LSP client.** The Language Server Protocol splits "editor" from "language knowledge": a separate program, the *language server*, understands one language, and any editor talks to it through standard JSON messages.
 
 <figure class="diagram">
 <svg viewBox="0 0 760 210" role="img" aria-label="Language Server Protocol: the editor sends the file's changes and requests; the language server answers with diagnostics, completions and hover information">
 <defs><marker id="m9f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect x="20" y="40" width="200" height="110" rx="8" class="primary"/>
-<text x="120" y="88" text-anchor="middle">dan</text>
+<text x="120" y="88" text-anchor="middle">offcut</text>
 <text x="120" y="110" text-anchor="middle" class="small muted">the editor</text>
 <rect x="540" y="40" width="200" height="110" rx="8" class="accent"/>
 <text x="640" y="80" text-anchor="middle">fbuildd</text>
@@ -302,9 +302,9 @@ It has an undo tree with swap files, splits and tabs, terminal buffers (a pseudo
 <figcaption>LSP: the editor asks, a separate program that knows the language answers.</figcaption>
 </figure>
 
-dan supports diagnostics, completion, hover, signature help, renaming, code actions, formatting, inlay hints and references. The screenshot shows dan editing a funcbuild file with `fbuildd`, funcbuild's language server, running inside the OS.
+offcut supports diagnostics, completion, hover, signature help, renaming, code actions, formatting, inlay hints and references. The screenshot shows offcut editing a funcbuild file with `fbuildd`, funcbuild's language server, running inside the OS.
 
-dan's own scripting language is funcbuild again: its configuration file and its plugins are funcbuild scripts. It draws on the controlled screen inside the OS, and has terminal, desktop and web front ends outside it. Both dan and fsh started in the OS's tree and later moved into trees of their own.
+offcut's own scripting language is funcbuild again: its configuration file and its plugins are funcbuild scripts. It draws on the controlled screen inside the OS, and has terminal, desktop and web front ends outside it. Both offcut and fsh started in the OS's tree and later moved into trees of their own.
 
 funcbuild itself also runs inside the OS, as `/bin/fbuild` with its plugins in `/lib/fbuild`. Porting it is how the kernel got file-backed `mmap` and a few smaller calls.
 
@@ -315,7 +315,7 @@ In short
 - Passwords are stored as salted, slow hashes; the login process becomes the user and executes the session.
 - Each user's home is its own partition, which also serves as the account's record.
 - A shell runs commands with fork, execve and wait, and builds pipelines out of kernel pipes.
-- fsh mixes POSIX shell lines with funcbuild expressions; dan is a modal editor with tree-sitter and an LSP client.
+- fsh mixes POSIX shell lines with funcbuild expressions; offcut is a modal editor with tree-sitter and an LSP client.
 
 </div>
 
